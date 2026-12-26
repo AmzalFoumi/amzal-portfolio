@@ -13,17 +13,59 @@
 import { profile } from "@/data/profile";
 import { education } from "@/data/education";
 import { voluntary } from "@/data/voluntary";
+import { workExperience } from "@/data/workExperience";
 import { projects } from "@/data/projects";
 import { certifications } from "@/data/certifications";
 import { references } from "@/data/references";
+import type { ExperienceGroup } from "@/types";
 
-export function CvStyledDynamic() {
-  const volunteering = voluntary
+/** Drops roles hidden via `showInStyledCv`, then any group left empty. */
+function visibleGroups(groups: ExperienceGroup[]) {
+  return groups
     .map((group) => ({
       ...group,
       roles: group.roles.filter((role) => role.showInStyledCv !== false),
     }))
     .filter((group) => group.roles.length > 0);
+}
+
+/** One entry per role; each `\n\n`-separated point becomes a bullet. */
+function RoleEntries({ groups }: { groups: ExperienceGroup[] }) {
+  return groups.map((group) =>
+    group.roles.map((role) => (
+      <div
+        key={`${group.organisation}-${role.role}`}
+        className="mb-4 last:mb-0"
+      >
+        <div className="flex justify-between items-baseline mb-1">
+          <h4 className="font-bold text-sm">{role.role}</h4>
+          <span className="text-xs text-muted font-mono">
+            {role.startYear} - {role.endYear}
+          </span>
+        </div>
+        <p className="text-xs text-muted mb-1">{group.organisation}</p>
+        <ul className="list-disc list-inside text-xs space-y-1 text-gray-700 ml-1">
+          {role.description.split("\n\n").map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+        {role.tags && role.tags.length > 0 && (
+          <div className="flex flex-wrap gap-1 mt-2">
+            {role.tags.map((tag) => (
+              <span key={tag} className="tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    )),
+  );
+}
+
+export function CvStyledDynamic() {
+  const work = visibleGroups(workExperience);
+  const volunteering = visibleGroups(voluntary);
 
   const notableProjects = projects.filter(
     (project) => project.featured && project.showInStyledCv !== false,
@@ -116,39 +158,17 @@ export function CvStyledDynamic() {
 
         <div className="grid-layout">
           <div className="flex flex-col gap-6">
-            <section>
-              <h3 className="section-title">Technical Experience</h3>
+            {work.length > 0 && (
+              <section>
+                <h3 className="section-title">Work Experience</h3>
+                <RoleEntries groups={work} />
+              </section>
+            )}
 
-              {volunteering.map((group) =>
-                group.roles.map((role, i) => (
-                  <div
-                    key={`${group.organisation}-${role.role}`}
-                    className={i < group.roles.length - 1 ? "mb-4" : ""}
-                  >
-                    <div className="flex justify-between items-baseline mb-1">
-                      <h4 className="font-bold text-sm">{role.role}</h4>
-                      <span className="text-xs text-muted font-mono">
-                        {role.startYear} - {role.endYear}
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted mb-1">
-                      {group.organisation}
-                    </p>
-                    <ul className="list-disc list-inside text-xs space-y-1 text-gray-700 ml-1">
-                      <li>{role.description}</li>
-                    </ul>
-                    {role.tags && role.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-1 mt-2">
-                        {role.tags.map((tag) => (
-                          <span key={tag} className="tag">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )),
-              )}
+            <section>
+              <h3 className="section-title">Technical Volunteering</h3>
+
+              <RoleEntries groups={volunteering} />
             </section>
 
             <section>

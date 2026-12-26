@@ -61,6 +61,8 @@ Phase 2 becomes a swap rather than a rewrite. Do not skip it.
 | [04-payload-deep-dive.md](04-payload-deep-dive.md)   | Payload specifically: real install shape, **embedded vs separate backend app vs monorepo**, drafts/versions, honest costs |
 | [05-rollout.md](05-rollout.md)                       | Phased execution, the accessor boundary, seed script, archive design, risks, and available tooling                        |
 
+**Before joining the CMS branch with `main`,** read [07-merge-notes.md](07-merge-notes.md).
+
 ## If you only do one thing
 
 Do Phase 0 and Phase 1. They deliver tailored CVs with shareable links, keep the site free and

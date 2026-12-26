@@ -245,7 +245,7 @@ export function CvAtsDynamic() {
         {/* Certifications — honors `showInAtsCv` on each cert (undefined = shown). */}
         {certifications.filter((cert) => cert.showInAtsCv !== false).length >
           0 && (
-          <>
+          <View wrap={false}>
             <Text style={styles.sectionTitle}>Certifications</Text>
             {certifications
               .filter((cert) => cert.showInAtsCv !== false)
@@ -262,7 +262,7 @@ export function CvAtsDynamic() {
                   </Text>
                 </View>
               ))}
-          </>
+          </View>
         )}
 
         {/* Honours & awards */}

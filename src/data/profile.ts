@@ -93,7 +93,6 @@ export const profile = {
   honors: [
     "Top 10 Finalist from 700+ applicants - Ascentic AI Launch Pad 2026",
     "Most Outstanding Event of the Year - Benchmark 3.0",
-    "Dean's List",
     "Best International Relations and Matching Leader - iGT",
   ],
 };

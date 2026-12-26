@@ -413,13 +413,38 @@ body {
     display: block;
   }
 
+  /* The rules above only make the site invisible, so it would still take up
+     space and print as blank pages. Remove everything outside the CV. */
+  body:has(.cv-print-root)
+    :not(.cv-print-root, .cv-print-root *, :has(.cv-print-root)) {
+    display: none !important;
+  }
+
+  body:has(.cv-print-root),
+  body :has(.cv-print-root) {
+    min-height: 0 !important;
+  }
+
+  /* Otherwise the site's dark background shows below the CV. */
+  html:has(.cv-print-root),
+  html :has(.cv-print-root) {
+    background: #ffffff !important;
+  }
+
   /* Pin the styled CV to its authored A4 page (210mm) with its own internal
      padding as the printed margin. @page margin is 0 so 210mm fills A4 exactly.
      Also restore the two-column grid, which the <900px mobile rule collapses. */
   .cv-print-root .cv-page {
-    width: 210mm !important;
+    /* Scaled to 93% so all content fits one A4 sheet. The width is divided by
+       the same factor to still fill the page. Recheck if CV content grows. */
+    zoom: 0.93;
+    width: calc(210mm / 0.93) !important;
     min-height: auto !important;
-    padding: 2.5rem !important; /* Tailwind p-10 */
+    padding: 1.5rem 2.5rem !important;
+  }
+
+  .cv-print-root .section-title {
+    margin-bottom: 0.5rem;
   }
 
   .cv-print-root .grid-layout {

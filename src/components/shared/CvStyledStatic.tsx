@@ -13,20 +13,21 @@ export function CvStyledStatic() {
   return (
     <div className="cv-root">
       <div className="cv-page dot-grid p-10">
-        <header className="border-b border-[var(--bg-border)] pb-6 mb-6 flex justify-between items-start gap-4">
+        <header className="border-b border-[var(--bg-border)] pb-4 mb-4 flex justify-between items-start gap-4">
           <div className="flex-1">
             <h1 className="text-4xl font-bold tracking-tight mb-1">
               Amzal Foumi
             </h1>
-            <h2 className="text-lg font-medium text-[var(--accent-brand)] mb-3">
-              Software Engineering Intern Candidate
+            <h2 className="text-sm font-medium text-[var(--accent-brand)] mb-2">
+              Engineering Intern @ London Stock Exchange Group (LSEG) | Software
+              Engineering across FinTech, Cloud &amp; Agentic AI | 2x AWS
+              Certified
             </h2>
             <p className="text-sm text-muted max-w-2xl leading-relaxed">
-              3rd-year SWE undergraduate at SLIIT (3.97 GPA) with a passion for
-              full-stack, scalable infrastructure, and AI-enabled development.
-              Proven experience building production applications, orchestrating
-              microservices, and leading technical teams. Actively seeking an
-              internship to deliver impactful, real-world solutions.
+              Engineering Intern at LSEG and final-year Software Engineering
+              undergraduate at SLIIT (3.97 GPA, top 1% of batch). Focused on
+              Software Engineering, Cloud, DevOps and Agentic AI, and leading
+              technical teams as a volunteer at AIESEC in Sri Lanka.
             </p>
           </div>
 
@@ -99,67 +100,93 @@ export function CvStyledStatic() {
         </header>
 
         <div className="grid-layout">
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
             <section>
-              <h3 className="section-title">Technical Experience</h3>
+              <h3 className="section-title">Work Experience</h3>
 
-              <div className="mb-4">
+              <div>
                 <div className="flex justify-between items-baseline mb-1">
-                  <h4 className="font-bold text-sm">
-                    SE Team Lead - National Dev Team
-                  </h4>
+                  <h4 className="font-bold text-sm">Engineering Intern</h4>
                   <span className="text-xs text-muted font-mono">
-                    Feb 2026 - Present
+                    Nov 2026 - Present
                   </span>
                 </div>
-                <p className="text-xs text-muted mb-1">AIESEC in Sri Lanka</p>
-                <ul className="list-disc list-inside text-xs space-y-1 text-gray-700 ml-1">
+                <p className="text-xs text-muted mb-1">London Stock Exchange Group (LSEG), Malabe</p>
+                <ul className="list-disc list-outside pl-4 text-xs space-y-1 text-gray-700">
                   <li>
-                    Leading a technical team developing enterprise-level AIESEC
-                    applications.
+                    Working on testing and on financial and exchange systems for
+                    Millennium Exchange, LSEG&apos;s trading platform, using Java,
+                    C++ and Python.
                   </li>
                   <li>
-                    Building a Finance dashboard powered by Supabase and React
-                    with Recharts.
+                    Contributing to an internal agentic development framework: using
+                    it, refining it, and comparing how its variations perform with
+                    coding harnesses such as GitHub Copilot.
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <section>
+              <h3 className="section-title">
+                Technical Volunteering - AIESEC in Sri Lanka
+              </h3>
+
+              <div className="mb-3">
+                <div className="flex justify-between items-baseline mb-1">
+                  <h4 className="font-bold text-sm">Technical Lead</h4>
+                  <span className="text-xs text-muted font-mono">
+                    Sep 2026 - Present
+                  </span>
+                </div>
+                <ul className="list-disc list-outside pl-4 text-xs space-y-1 text-gray-700">
+                  <li>
+                    Overseeing multiple teams and projects, with ownership of
+                    delivery, and stepping into development when needed.
+                  </li>
+                  <li>
+                    Working with management on developer allocation, cloud resources,
+                    cost, security and build-or-buy decisions.
+                  </li>
+                </ul>
+              </div>
+
+              <div className="mb-3">
+                <div className="flex justify-between items-baseline mb-1">
+                  <h4 className="font-bold text-sm">Software Engineering Team Lead</h4>
+                  <span className="text-xs text-muted font-mono">
+                    Feb 2026 - Sep 2026
+                  </span>
+                </div>
+                <ul className="list-disc list-outside pl-4 text-xs space-y-1 text-gray-700">
+                  <li>
+                    Led the team building a Finance dashboard with Supabase, React
+                    and Recharts.
                   </li>
                 </ul>
               </div>
 
               <div>
                 <div className="flex justify-between items-baseline mb-1">
-                  <h4 className="font-bold text-sm">
-                    Software Engineer - National Dev Team
-                  </h4>
+                  <h4 className="font-bold text-sm">Software Engineer - National Dev Team</h4>
                   <span className="text-xs text-muted font-mono">
-                    Feb 2025 - Jan 2026
+                    Mar 2025 - Feb 2026
                   </span>
                 </div>
-                <p className="text-xs text-muted mb-1">AIESEC in Sri Lanka</p>
-                <ul className="list-disc list-inside text-xs space-y-1 text-gray-700 ml-1">
+                <ul className="list-disc list-outside pl-4 text-xs space-y-1 text-gray-700">
                   <li>
-                    Developed and maintained production apps for the AIESEC
-                    network.
-                  </li>
-                  <li>
-                    Collaborated with an agile-focused team to deliver scalable
-                    infrastructure solutions.
+                    Developed and maintained production apps for the AIESEC network.
                   </li>
                 </ul>
-                <div className="flex flex-wrap gap-1 mt-2">
-                  <span className="tag">Next.js</span>
-                  <span className="tag">React</span>
-                  <span className="tag">Node.js</span>
-                  <span className="tag">TypeScript</span>
-                </div>
               </div>
             </section>
 
             <section>
               <h3 className="section-title">Notable Projects</h3>
 
-              <div className="mb-4">
+              <div className="mb-3">
                 <div className="flex justify-between items-baseline mb-1">
-                  <h4 className="font-bold text-sm">Agentic ERP</h4>
+                  <h4 className="font-bold text-sm">AIsle</h4>
                   <div className="flex gap-2">
                     <a
                       href="https://github.com/AmzalFoumi/agentic-erp"
@@ -175,10 +202,11 @@ export function CvStyledStatic() {
                   Supermarket inventory ERP where the business logic is written
                   once and served through two front doors: a FastAPI HTTP API
                   for the Next.js manager UI, and an MCP server exposing the
-                  same operations as tools an AI agent can call. The
-                  framework-free boundary is enforced mechanically by
-                  import-linter and ESLint rules, with a typed client generated
-                  from OpenAPI and a contract-drift gate.
+                  same operations as tools an AI agent can call.{" "}
+                  <strong>
+                    Top 10 finalist from 700+ applicants, Ascentic AI Launch Pad
+                    2026.
+                  </strong>
                 </p>
                 <div className="flex flex-wrap gap-1">
                   <span className="tag">Python</span>
@@ -190,7 +218,7 @@ export function CvStyledStatic() {
                 </div>
               </div>
 
-              <div className="mb-4">
+              <div className="mb-3">
                 <div className="flex justify-between items-baseline mb-1">
                   <h4 className="font-bold text-sm">Distributed Health</h4>
                   <div className="flex gap-2">
@@ -213,12 +241,11 @@ export function CvStyledStatic() {
                   </div>
                 </div>
                 <p className="text-xs text-gray-700 leading-relaxed mb-2">
-                  Cloud-native healthcare platform featuring microservices
-                  architecture. Includes AI symptom checking, Doctor
-                  appointments, Telemedicine via Agora, and report management.
-                  Orchestrated containerized services with Kubernetes on AWS EKS
-                  (provisioned via Terraform) and implemented a GitOps CD
-                  pipeline (GitHub Actions, ArgoCD).
+                  Cloud-native healthcare platform built as microservices, with
+                  AI symptom checking, appointments, telemedicine and report
+                  management. Runs on Kubernetes (AWS EKS, provisioned via
+                  Terraform) with a GitOps CD pipeline using GitHub Actions and
+                  ArgoCD.
                 </p>
                 <div className="flex flex-wrap gap-1">
                   <span className="tag">Next.js</span>
@@ -227,7 +254,6 @@ export function CvStyledStatic() {
                   <span className="tag">AWS EKS</span>
                   <span className="tag">Terraform</span>
                   <span className="tag">ArgoCD</span>
-                  <span className="tag">Gemini API</span>
                 </div>
               </div>
 
@@ -248,9 +274,25 @@ export function CvStyledStatic() {
                 </div>
               </div>
             </section>
+
+            <section>
+              <h3 className="section-title">Leadership &amp; Comm.</h3>
+              <div className="text-xs text-gray-700 leading-relaxed">
+                <p className="mb-2">
+                  <strong>AIESEC SLIIT IR Manager</strong> (Jan 2025 - Present):
+                  Managed 3 teams for Incoming Global Talent. Awarded{" "}
+                  <em>&ldquo;Best Performing iGT IR &amp; M Leader&rdquo;</em> at
+                  Legacy 2025.
+                </p>
+                <p>
+                  <strong>Core Competencies:</strong> Cross-Cultural Collaboration,
+                  Stakeholder Management, Agile Team Leadership.
+                </p>
+              </div>
+            </section>
           </div>
 
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
             <section>
               <h3 className="section-title">Education</h3>
               <div>
@@ -259,7 +301,7 @@ export function CvStyledStatic() {
                 </h4>
                 <p className="text-xs font-medium mt-1">SLIIT</p>
                 <p className="text-xs text-muted font-mono mb-2">
-                  Oct 2023 - Dec 2027
+                  Oct 2023 - Nov 2027
                 </p>
 
                 <div className="bg-[var(--bg-base)] p-3 rounded-md border border-[var(--bg-border)]">
@@ -302,6 +344,7 @@ export function CvStyledStatic() {
                   <span className="tag">Nest.js</span>
                   <span className="tag">TypeScript</span>
                   <span className="tag">Java</span>
+                  <span className="tag">C++</span>
                   <span className="tag">Kotlin</span>
                   <span className="tag">Python</span>
                   <span className="tag">FastAPI</span>
@@ -310,7 +353,7 @@ export function CvStyledStatic() {
 
               <div>
                 <h4 className="text-xs font-bold text-muted uppercase tracking-wider mb-2">
-                  Architecture, Infrastructure &amp; other Tools
+                  Architecture &amp; Infrastructure
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   <span className="tag">Kubernetes</span>
@@ -383,22 +426,6 @@ export function CvStyledStatic() {
             </section>
           </div>
         </div>
-
-        <section className="mt-6">
-          <h3 className="section-title">Leadership &amp; Comm.</h3>
-          <div className="text-xs text-gray-700 leading-relaxed">
-            <p className="mb-2">
-              <strong>AIESEC SLIIT IR Manager</strong> (Jan 2025 - Present):
-              Managed 3 teams for Incoming Global Talent. Awarded
-              <em>&ldquo;Best Performing iGT IR &amp; M Leader&rdquo;</em> at
-              Legacy 2025.
-            </p>
-            <p>
-              <strong>Core Competencies:</strong> Cross-Cultural Collaboration,
-              Stakeholder Management, Agile Team Leadership.
-            </p>
-          </div>
-        </section>
       </div>
     </div>
   );

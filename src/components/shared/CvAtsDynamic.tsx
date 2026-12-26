@@ -20,8 +20,10 @@ import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { education } from "@/data/education";
 import { voluntary } from "@/data/voluntary";
+import { workExperience } from "@/data/workExperience";
 import { certifications } from "@/data/certifications";
 import { references } from "@/data/references";
+import type { ExperienceGroup } from "@/types";
 
 const ACCENT = "#16a34a";
 const TEXT = "#111111";
@@ -83,7 +85,44 @@ function Bullet({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * One entry per role. Honors `showInAtsCv` (undefined = shown), so a group whose
+ * roles are all hidden renders nothing. Each `\n\n`-separated point in the
+ * description becomes its own bullet.
+ */
+function RoleEntries({ groups }: { groups: ExperienceGroup[] }) {
+  return groups.flatMap((group) =>
+    group.roles
+      .filter((role) => role.showInAtsCv !== false)
+      .map((role) => (
+        <View
+          key={`${group.organisation}-${role.role}`}
+          style={styles.entry}
+          wrap={false}
+        >
+          <Text style={styles.entryHead}>
+            {role.role}, {group.organisation}
+          </Text>
+          <Text style={styles.entryMeta}>
+            {role.startYear} - {role.endYear}
+            {group.engagementType ? ` | ${group.engagementType}` : ""}
+          </Text>
+          {role.description.split("\n\n").map((point, i) => (
+            <Bullet key={i}>{point}</Bullet>
+          ))}
+          {role.tags && role.tags.length > 0 && (
+            <Text style={styles.entryMeta}>Focus: {role.tags.join(", ")}</Text>
+          )}
+        </View>
+      )),
+  );
+}
+
 export function CvAtsDynamic() {
+  const hasWorkExperience = workExperience.some((group) =>
+    group.roles.some((role) => role.showInAtsCv !== false),
+  );
+
   return (
     <Document
       title={`${profile.name} - CV`}
@@ -132,6 +171,14 @@ export function CvAtsDynamic() {
           </Text>
         ))}
 
+        {/* Work experience — paid roles, ahead of projects. */}
+        {hasWorkExperience && (
+          <>
+            <Text style={styles.sectionTitle}>Work Experience</Text>
+            <RoleEntries groups={workExperience} />
+          </>
+        )}
+
         {/* Projects — honors `showInAtsCv` on each project (undefined = shown). */}
         <Text style={styles.sectionTitle}>Projects</Text>
         {projects
@@ -165,40 +212,11 @@ export function CvAtsDynamic() {
             );
           })}
 
-        {/* Experience — honors `showInAtsCv` on each role (undefined = shown).
-            A group whose roles are all hidden is skipped entirely. */}
-        <Text style={styles.sectionTitle} break>
+        {/* Volunteering experience */}
+        <Text style={styles.sectionTitle}>
           Technical Volunteering Experience
         </Text>
-        {voluntary.map((group) => {
-          const roles = group.roles.filter(
-            (role) => role.showInAtsCv !== false,
-          );
-          if (roles.length === 0) {
-            return null;
-          }
-          return roles.map((role) => (
-            <View
-              key={`${group.organisation}-${role.role}`}
-              style={styles.entry}
-              wrap={false}
-            >
-              <Text style={styles.entryHead}>
-                {role.role}, {group.organisation}
-              </Text>
-              <Text style={styles.entryMeta}>
-                {role.startYear} - {role.endYear}
-                {group.engagementType ? ` | ${group.engagementType}` : ""}
-              </Text>
-              <Bullet>{role.description}</Bullet>
-              {role.tags && role.tags.length > 0 && (
-                <Text style={styles.entryMeta}>
-                  Focus: {role.tags.join(", ")}
-                </Text>
-              )}
-            </View>
-          ));
-        })}
+        <RoleEntries groups={voluntary} />
 
         {/* Education */}
         <Text style={styles.sectionTitle}>Education</Text>
@@ -227,7 +245,7 @@ export function CvAtsDynamic() {
         {/* Certifications — honors `showInAtsCv` on each cert (undefined = shown). */}
         {certifications.filter((cert) => cert.showInAtsCv !== false).length >
           0 && (
-          <>
+          <View wrap={false}>
             <Text style={styles.sectionTitle}>Certifications</Text>
             {certifications
               .filter((cert) => cert.showInAtsCv !== false)
@@ -244,7 +262,17 @@ export function CvAtsDynamic() {
                   </Text>
                 </View>
               ))}
-          </>
+          </View>
+        )}
+
+        {/* Honours & awards */}
+        {profile.honors.length > 0 && (
+          <View wrap={false}>
+            <Text style={styles.sectionTitle}>Honours & Awards</Text>
+            {profile.honors.map((honor) => (
+              <Bullet key={honor}>{honor}</Bullet>
+            ))}
+          </View>
         )}
 
         {/* Contact details intentionally omitted — "available upon request" is

@@ -21,8 +21,8 @@ const dmMono = DM_Mono({
 });
 
 const siteDescription =
-  "SWE Undergrad at SLIIT focused on AI-enabled software development, DevOps, and leadership in live teams.";
-const defaultTitle = `${profile.name} — SWE Undergrad @ SLIIT`;
+  "Engineering Intern at the London Stock Exchange Group (LSEG) and final-year Software Engineering undergraduate at SLIIT, focused on FinTech, Cloud and Agentic AI.";
+const defaultTitle = `${profile.name} — Engineering Intern @ LSEG`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -55,7 +55,11 @@ const personJsonLd = {
   "@type": "Person",
   name: profile.name,
   url: profile.siteUrl,
-  jobTitle: "Software Engineering Undergraduate",
+  jobTitle: "Engineering Intern",
+  worksFor: {
+    "@type": "Organization",
+    name: "London Stock Exchange Group (LSEG)",
+  },
   alumniOf: { "@type": "CollegeOrUniversity", name: "SLIIT" },
   sameAs: [profile.githubUrl, profile.linkedinUrl],
 };

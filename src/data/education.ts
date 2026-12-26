@@ -9,7 +9,12 @@ export const education: EducationEntry[] = [
     endYear: "Nov 2027",
     grade: "CGPA 3.97",
     activities: "AIESEC in SLIIT",
-    achievements: [],
+    // Shown on the ATS CV and in the site's Education section.
+    achievements: [
+      "Merit scholarship recipient, ranked in the top 1% of the batch",
+      "Consecutive Dean's List awards",
+      "Final-year research (in progress): real-time translation between Sri Lankan Sign Language and spoken Sinhala, using computer vision and machine learning.",
+    ],
   },
   // {
   //   institution: "CIMA",

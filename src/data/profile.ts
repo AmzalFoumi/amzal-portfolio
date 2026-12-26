@@ -2,11 +2,11 @@ export const profile = {
   name: "Amzal Foumi",
   title:
     // "SWE Undergrad @ SLIIT | Full-Stack Engineer | Cloud Dev and AI Enthusiast | AIESECer | Royalist",
-    "Aspiring Software Engineer | Full-stack, Cloud & Agentic AI | 2x AWS Certified | Engineering scalable solutions one commit at a time",
+    "Engineering Intern @ London Stock Exchange Group (LSEG) | Software Engineering across FinTech, Cloud & Agentic AI | 2x AWS Certified",
 
   // Site-only headline (Hero/Footer). Kept separate from `title` so CV/PDF exports are unaffected.
   siteHeadline:
-    "Aspiring Software Engineer | Full-stack, Cloud & Agentic AI | 2x AWS Certified | Engineering scalable solutions one commit at a time",
+    "Engineering Intern @ London Stock Exchange Group (LSEG) | Software Engineering across FinTech, Cloud & Agentic AI | 2x AWS Certified",
   location: "Colombo, Western Province, Sri Lanka",
   email: "mohamedamzal6@gmail.com",
   phone: "+94 70 158 8018",
@@ -19,7 +19,7 @@ export const profile = {
   techStacks: [
     {
       label: "Languages",
-      items: ["Java", "Kotlin", "TypeScript", "JavaScript", "Python"],
+      items: ["Java", "C++", "Python", "TypeScript", "JavaScript", "Kotlin"],
     },
     {
       label: "Frameworks & Libraries",
@@ -87,11 +87,12 @@ export const profile = {
     },
   ],
   summary: [
-    "I am a third-year Software Engineering student at SLIIT, maintaining a GPA of 3.97 and ranking in the top 1% of my batch while also being 2X AWS Certified. I focus on Software Engineering, Cloud, DevOps and Agentic AI applications. I also leverage AI tools to accelerate my learning and workflows while expanding my skill set through leadership roles, personal projects, and live delivery work. I am actively seeking Software Engineering roles where I can contribute my technical and leadership experience to challenging problems.",
+    "I am an Engineering Intern at the London Stock Exchange Group (LSEG) and a final-year Software Engineering undergraduate at SLIIT, with a GPA of 3.97, ranking in the top 1% of my batch. I am also 2x AWS Certified. I focus on Software Engineering, Cloud, DevOps and Agentic AI, and I lead technical teams as a volunteer at AIESEC in Sri Lanka.",
   ],
+  // Shown in the About section and on the ATS CV.
   honors: [
+    "Top 10 Finalist from 700+ applicants - Ascentic AI Launch Pad 2026",
     "Most Outstanding Event of the Year - Benchmark 3.0",
-    "Dean's List",
     "Best International Relations and Matching Leader - iGT",
   ],
 };

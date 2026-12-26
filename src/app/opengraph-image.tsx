@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
 
 // Site-wide default social share card. File-based OG image — Next auto-wires og:image meta tags.
-export const alt = `${profile.name} — SWE Undergrad @ SLIIT`;
+export const alt = `${profile.name} — Engineering Intern @ LSEG`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -52,7 +52,7 @@ export default function OpengraphImage() {
             marginTop: 24,
           }}
         >
-          SWE Undergrad @ SLIIT · Full-Stack · AI &amp; DevOps
+          Engineering Intern @ LSEG · FinTech · Cloud · Agentic AI
         </div>
       </div>
     ),

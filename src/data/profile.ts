@@ -89,7 +89,9 @@ export const profile = {
   summary: [
     "I am an Engineering Intern at the London Stock Exchange Group (LSEG) and a final-year Software Engineering undergraduate at SLIIT, with a GPA of 3.97, ranking in the top 1% of my batch. I am also 2x AWS Certified. I focus on Software Engineering, Cloud, DevOps and Agentic AI, and I lead technical teams as a volunteer at AIESEC in Sri Lanka.",
   ],
+  // Shown in the About section and on the ATS CV.
   honors: [
+    "Top 10 Finalist from 700+ applicants - Ascentic AI Launch Pad 2026",
     "Most Outstanding Event of the Year - Benchmark 3.0",
     "Dean's List",
     "Best International Relations and Matching Leader - iGT",

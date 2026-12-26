@@ -197,6 +197,41 @@ export function AboutSection() {
                 </div>
               </motion.div>
             )}
+
+            {/* Honours & awards */}
+            {profile.honors.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, x: 16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.49 }}
+                className="space-y-4"
+              >
+                <p
+                  className="font-mono text-xs uppercase tracking-widest"
+                  style={{ color: "var(--text-tertiary)" }}
+                >
+                  HONOURS & AWARDS
+                </p>
+                <ul className="space-y-2">
+                  {profile.honors.map((honor) => (
+                    <li
+                      key={honor}
+                      className="flex gap-2 font-mono text-xs leading-relaxed"
+                      style={{ color: "var(--text-secondary)" }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        style={{ color: "var(--accent-bright)" }}
+                      >
+                        &gt;
+                      </span>
+                      {honor}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
           </div>
         </div>
       </div>

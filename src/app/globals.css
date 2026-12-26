@@ -440,7 +440,7 @@ body {
     zoom: 0.93;
     width: calc(210mm / 0.93) !important;
     min-height: auto !important;
-    padding: 1.5rem 2.5rem !important;
+    padding: 1.5rem 2.5rem 0 !important;
   }
 
   .cv-print-root .section-title {

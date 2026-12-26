@@ -40,7 +40,7 @@ export function CvStyledStatic() {
                 mohamedamzal6@gmail.com
               </a>
               <span>+94 70 158 8018</span>
-              <span>Dehiwala, Sri Lanka</span>
+              <span>Colombo, Sri Lanka</span>
             </div>
 
             <div className="flex gap-2 mt-1">
@@ -279,8 +279,9 @@ export function CvStyledStatic() {
               <h3 className="section-title">Leadership &amp; Comm.</h3>
               <div className="text-xs text-gray-700 leading-relaxed">
                 <p className="mb-2">
-                  <strong>AIESEC SLIIT IR Manager</strong> (Jan 2025 - Present):
-                  Managed 3 teams for Incoming Global Talent. Awarded{" "}
+                  <strong>IR Manager, AIESEC in SLIIT</strong> (Jan 2026 - Present):
+                  Managing 3 teams for Incoming Global Talent. Previously{" "}
+                  <strong>IR Team Leader</strong> (Jan 2025 - Jan 2026). Awarded{" "}
                   <em>&ldquo;Best Performing iGT IR &amp; M Leader&rdquo;</em> at
                   Legacy 2025.
                 </p>

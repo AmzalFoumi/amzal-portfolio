@@ -12,11 +12,24 @@ export const voluntary: VoluntaryGroup[] = [
     workMode: "Part-time",
     roles: [
       {
-        role: "Software Engineering Team Lead",
-        startYear: "Feb 2026",
+        role: "Technical Lead",
+        startYear: "Sep 2026",
         endYear: "Present",
         description:
-          "Leading a technical team to build bigger and better platforms for AIESEC in Sri Lanka.",
+          "Overseeing multiple development teams and projects at a time, with ownership of delivery.\n\nWorking with the management team on developer allocation, cloud resources, cost and security optimisation, and build-or-buy decisions with external vendors.\n\nStepping into development when teams need more experience or access to critical systems.",
+        tags: [
+          "Technical Leadership",
+          "Delivery",
+          "Cloud Strategy",
+          "Vendor Decisions",
+        ],
+      },
+      {
+        role: "Software Engineering Team Lead",
+        startYear: "Feb 2026",
+        endYear: "Sep 2026",
+        description:
+          "Led a technical team to build bigger and better platforms for AIESEC in Sri Lanka.",
         tags: ["Leadership", "Software Delivery", "ASL Finance Dashboard"],
       },
       {

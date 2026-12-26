@@ -158,12 +158,19 @@ function ExperienceCards({ entries }: { entries: ExperienceGroup[] }) {
                           </span>
                         </AccordionTrigger>
                         <AccordionContent className="pt-1 pb-3">
-                          <p
-                            className="font-mono text-sm leading-relaxed"
-                            style={{ color: "var(--text-secondary)" }}
-                          >
-                            {role.description}
-                          </p>
+                          <div className="flex flex-col gap-2">
+                            {role.description
+                              .split("\n\n")
+                              .map((point, pointIndex) => (
+                                <p
+                                  key={pointIndex}
+                                  className="font-mono text-sm leading-relaxed"
+                                  style={{ color: "var(--text-secondary)" }}
+                                >
+                                  {point}
+                                </p>
+                              ))}
+                          </div>
                           {role.tags && role.tags.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 pt-3">
                               {role.tags.map((tag) => (
@@ -201,6 +208,12 @@ export function ExperienceSection() {
 
         <div className="space-y-12">
           <div>
+            <p
+              className="font-mono text-xs uppercase tracking-widest mb-4"
+              style={{ color: "var(--text-tertiary)" }}
+            >
+              Work Experience
+            </p>
             <ExperienceCards entries={workExperience} />
           </div>
 
